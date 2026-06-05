@@ -1,0 +1,220 @@
+
+========================================================================
+[2026-06-04 13:37:23 UTC]  NPM INSTALL CLIENT | success=True
+========================================================================
+npm install succeeded in client/
+
+========================================================================
+[2026-06-04 13:37:30 UTC]  NPM INSTALL SERVER | success=True
+========================================================================
+npm install succeeded in server/
+
+========================================================================
+[2026-06-04 13:37:30 UTC]  APP.JSX CONTENT CHECK | tier=A | passed=True
+========================================================================
+App.jsx differs from template
+
+========================================================================
+[2026-06-04 13:37:32 UTC]  APP.JSX CONTENT CHECK | tier=B | passed=True
+========================================================================
+ok
+
+========================================================================
+[2026-06-04 13:56:31 UTC]  NPM INSTALL CLIENT | skipped
+========================================================================
+deps unchanged — skipping install
+
+========================================================================
+[2026-06-04 13:56:31 UTC]  NPM INSTALL SERVER | skipped
+========================================================================
+deps unchanged — skipping install
+
+========================================================================
+[2026-06-04 13:56:49 UTC]  PM2 LOGS CLIENT | process_found=True
+========================================================================
+[TAILING] Tailing last 50 lines for [6a217c3e7dbfc33927480252--client] process (change the value with --lines option)
+/root/.pm2/logs/6a217c3e7dbfc33927480252--client-error-71.log last 50 lines:
+/root/.pm2/logs/6a217c3e7dbfc33927480252--client-out-71.log last 50 lines:
+71|6a217c3 | 2026-06-04T13:38:17: 
+71|6a217c3 | 2026-06-04T13:38:17: > react-vite-app@1.0.0 start
+71|6a217c3 | 2026-06-04T13:38:17: > vite --force --host 0.0.0.0 --clearScreen false
+71|6a217c3 | 2026-06-04T13:38:17: 
+71|6a217c3 | 2026-06-04T13:38:17: {
+71|6a217c3 | 2026-06-04T13:38:17:   'import.meta.env.VITE_API_URL': '"https://6a217c3e7dbfc33927480252.icod.ai/api"'
+71|6a217c3 | 2026-06-04T13:38:17: } this is the file
+71|6a217c3 | 2026-06-04T13:38:17: Forced re-optimization of dependencies
+71|6a217c3 | 2026-06-04T13:38:17: 
+71|6a217c3 | 2026-06-04T13:38:17:   VITE v5.4.21  ready in 250 ms
+71|6a217c3 | 2026-06-04T13:38:17: 
+71|6a217c3 | 2026-06-04T13:38:17:   ➜  Local:   http://localhost:3198/
+71|6a217c3 | 2026-06-04T13:38:17:   ➜  Network: http://10.42.0.64:3198/
+71|6a217c3 | 2026-06-04T13:48:21: 1:48:21 PM [vite] hmr update /src/components/ui/Badge.jsx, /src/index.css
+71|6a217c3 | 2026-06-04T13:50:26: 1:50:26 PM [vite] hmr update /src/index.css, /src/pages/accounting/AccountingDashboard.jsx, /src/pages/accounting/ChartOfAccounts.jsx, /src/pages/accounting/ProfitLoss.jsx, /src/pages/accounting/JournalEntries.jsx
+71|6a217c3 | 2026-06-04T13:51:49: 1:51:49 PM [vite] hmr update /src/pages/accounting/AccountingDashboard.jsx, /src/index.css
+71|6a217c3 | 2026-06-04T13:52:42: 1:52:42 PM [vite] hmr update /src/pages/accounting/ChartOfAccounts.jsx, /src/index.css
+71|6a217c3 | 2026-06-04T13:53:35: 1:53:35 PM [vite] hmr update /src/pages/accounting/JournalEntries.jsx, /src/index.css
+71|6a217c3 | 2026-06-04T13:54:27: 1:54:27 PM [vite] hmr update /src/pages/accounting/ProfitLoss.jsx, /src/index.css
+71|6a217c3 | 2026-06-04T13:55:09: 1:55:09 PM [vite] hmr update /src/pages/accounting/ProfitLoss.jsx, /src/index.css
+71|6a217c3 | 2026-06-04T13:55:20: 1:55:20 PM [vite] hmr update /src/pages/accounting/ProfitLoss.jsx, /src/index.css
+71|6a217c3 | 2026-06-04T13:55:58: 1:55:58 PM [vite] hmr update /src/pages/accounting/AccountingDashboard.jsx, /src/index.css
+71|6a217c3 | 2026-06-04T13:56:32: 
+71|6a217c3 | 2026-06-04T13:56:32: > react-vite-app@1.0.0 start
+71|6a217c3 | 2026-06-04T13:56:32: > vite --force --host 0.0.0.0 --clearScreen false
+71|6a217c3 | 2026-06-04T13:56:32: 
+71|6a217c3 | 2026-06-04T13:56:32: {
+71|6a217c3 | 2026-06-04T13:56:32:   'import.meta.env.VITE_API_URL': '"https://6a217c3e7dbfc33927480252.icod.ai/api"'
+71|6a217c3 | 2026-06-04T13:56:32: } this is the file
+71|6a217c3 | 2026-06-04T13:56:32: Forced re-optimization of dependencies
+71|6a217c3 | 2026-06-04T13:56:32: 
+71|6a217c3 | 2026-06-04T13:56:32:   VITE v5.4.21  ready in 261 ms
+71|6a217c3 | 2026-06-04T13:56:32: 
+71|6a217c3 | 2026-06-04T13:56:32:   ➜  Local:   http://localhost:3198/
+71|6a217c3 | 2026-06-04T13:56:32:   ➜  Network: http://10
+
+========================================================================
+[2026-06-04 14:01:44 UTC]  NPM INSTALL CLIENT | skipped
+========================================================================
+deps unchanged — skipping install
+
+========================================================================
+[2026-06-04 14:01:44 UTC]  NPM INSTALL SERVER | skipped
+========================================================================
+deps unchanged — skipping install
+
+========================================================================
+[2026-06-04 14:02:02 UTC]  PM2 LOGS CLIENT | process_found=True
+========================================================================
+[TAILING] Tailing last 50 lines for [6a217c3e7dbfc33927480252--client] process (change the value with --lines option)
+/root/.pm2/logs/6a217c3e7dbfc33927480252--client-error-71.log last 50 lines:
+/root/.pm2/logs/6a217c3e7dbfc33927480252--client-out-71.log last 50 lines:
+71|6a217c3 | 2026-06-04T13:38:17: > vite --force --host 0.0.0.0 --clearScreen false
+71|6a217c3 | 2026-06-04T13:38:17: 
+71|6a217c3 | 2026-06-04T13:38:17: {
+71|6a217c3 | 2026-06-04T13:38:17:   'import.meta.env.VITE_API_URL': '"https://6a217c3e7dbfc33927480252.icod.ai/api"'
+71|6a217c3 | 2026-06-04T13:38:17: } this is the file
+71|6a217c3 | 2026-06-04T13:38:17: Forced re-optimization of dependencies
+71|6a217c3 | 2026-06-04T13:38:17: 
+71|6a217c3 | 2026-06-04T13:38:17:   VITE v5.4.21  ready in 250 ms
+71|6a217c3 | 2026-06-04T13:38:17: 
+71|6a217c3 | 2026-06-04T13:38:17:   ➜  Local:   http://localhost:3198/
+71|6a217c3 | 2026-06-04T13:38:17:   ➜  Network: http://10.42.0.64:3198/
+71|6a217c3 | 2026-06-04T13:48:21: 1:48:21 PM [vite] hmr update /src/components/ui/Badge.jsx, /src/index.css
+71|6a217c3 | 2026-06-04T13:50:26: 1:50:26 PM [vite] hmr update /src/index.css, /src/pages/accounting/AccountingDashboard.jsx, /src/pages/accounting/ChartOfAccounts.jsx, /src/pages/accounting/ProfitLoss.jsx, /src/pages/accounting/JournalEntries.jsx
+71|6a217c3 | 2026-06-04T13:51:49: 1:51:49 PM [vite] hmr update /src/pages/accounting/AccountingDashboard.jsx, /src/index.css
+71|6a217c3 | 2026-06-04T13:52:42: 1:52:42 PM [vite] hmr update /src/pages/accounting/ChartOfAccounts.jsx, /src/index.css
+71|6a217c3 | 2026-06-04T13:53:35: 1:53:35 PM [vite] hmr update /src/pages/accounting/JournalEntries.jsx, /src/index.css
+71|6a217c3 | 2026-06-04T13:54:27: 1:54:27 PM [vite] hmr update /src/pages/accounting/ProfitLoss.jsx, /src/index.css
+71|6a217c3 | 2026-06-04T13:55:09: 1:55:09 PM [vite] hmr update /src/pages/accounting/ProfitLoss.jsx, /src/index.css
+71|6a217c3 | 2026-06-04T13:55:20: 1:55:20 PM [vite] hmr update /src/pages/accounting/ProfitLoss.jsx, /src/index.css
+71|6a217c3 | 2026-06-04T13:55:58: 1:55:58 PM [vite] hmr update /src/pages/accounting/AccountingDashboard.jsx, /src/index.css
+71|6a217c3 | 2026-06-04T13:56:32: 
+71|6a217c3 | 2026-06-04T13:56:32: > react-vite-app@1.0.0 start
+71|6a217c3 | 2026-06-04T13:56:32: > vite --force --host 0.0.0.0 --clearScreen false
+71|6a217c3 | 2026-06-04T13:56:32: 
+71|6a217c3 | 2026-06-04T13:56:32: {
+71|6a217c3 | 2026-06-04T13:56:32:   'import.meta.env.VITE_API_URL': '"https://6a217c3e7dbfc33927480252.icod.ai/api"'
+71|6a217c3 | 2026-06-04T13:56:32: } this is the file
+71|6a217c3 | 2026-06-04T13:56:32: Forced re-optimization of dependencies
+71|6a217c3 | 2026-06-04T13:56:32: 
+71|6a217c3 | 2026-06-04T13:56:32:   VITE v5.4.21  ready in 261 ms
+71|6a217c3 | 2026-06-04T13:56:32: 
+71|6a217c3 | 2026-06-04T13:56:32:   ➜  Local:   http://localhost:3198/
+71|6a217c3 | 2026-06-04T13:56:32:   ➜  Network: http://10.42.0.64:3198/
+71|6a217c3 | 2026-06-04T14:00:42: 2:00:42 PM [vite] hmr update /src/components/ui/D
+
+========================================================================
+[2026-06-04 14:13:58 UTC]  NPM INSTALL CLIENT | skipped
+========================================================================
+deps unchanged — skipping install
+
+========================================================================
+[2026-06-04 14:13:58 UTC]  NPM INSTALL SERVER | skipped
+========================================================================
+deps unchanged — skipping install
+
+========================================================================
+[2026-06-04 14:14:16 UTC]  PM2 LOGS CLIENT | process_found=True
+========================================================================
+[TAILING] Tailing last 50 lines for [6a217c3e7dbfc33927480252--client] process (change the value with --lines option)
+/root/.pm2/logs/6a217c3e7dbfc33927480252--client-error-71.log last 50 lines:
+/root/.pm2/logs/6a217c3e7dbfc33927480252--client-out-71.log last 50 lines:
+71|6a217c3 | 2026-06-04T13:56:32: 
+71|6a217c3 | 2026-06-04T13:56:32: > react-vite-app@1.0.0 start
+71|6a217c3 | 2026-06-04T13:56:32: > vite --force --host 0.0.0.0 --clearScreen false
+71|6a217c3 | 2026-06-04T13:56:32: 
+71|6a217c3 | 2026-06-04T13:56:32: {
+71|6a217c3 | 2026-06-04T13:56:32:   'import.meta.env.VITE_API_URL': '"https://6a217c3e7dbfc33927480252.icod.ai/api"'
+71|6a217c3 | 2026-06-04T13:56:32: } this is the file
+71|6a217c3 | 2026-06-04T13:56:32: Forced re-optimization of dependencies
+71|6a217c3 | 2026-06-04T13:56:32: 
+71|6a217c3 | 2026-06-04T13:56:32:   VITE v5.4.21  ready in 261 ms
+71|6a217c3 | 2026-06-04T13:56:32: 
+71|6a217c3 | 2026-06-04T13:56:32:   ➜  Local:   http://localhost:3198/
+71|6a217c3 | 2026-06-04T13:56:32:   ➜  Network: http://10.42.0.64:3198/
+71|6a217c3 | 2026-06-04T14:00:42: 2:00:42 PM [vite] hmr update /src/components/ui/DashboardLayout.jsx, /src/index.css
+71|6a217c3 | 2026-06-04T14:00:43: 2:00:43 PM [vite] hmr update /src/components/ui/Sidebar.jsx, /src/index.css
+71|6a217c3 | 2026-06-04T14:00:50: 2:00:50 PM [vite] hmr update /src/components/ui/Sidebar.jsx, /src/index.css
+71|6a217c3 | 2026-06-04T14:00:55: 2:00:55 PM [vite] hmr update /src/components/ui/Sidebar.jsx, /src/index.css
+71|6a217c3 | 2026-06-04T14:01:45: 
+71|6a217c3 | 2026-06-04T14:01:45: > react-vite-app@1.0.0 start
+71|6a217c3 | 2026-06-04T14:01:45: > vite --force --host 0.0.0.0 --clearScreen false
+71|6a217c3 | 2026-06-04T14:01:45: 
+71|6a217c3 | 2026-06-04T14:01:45: {
+71|6a217c3 | 2026-06-04T14:01:45:   'import.meta.env.VITE_API_URL': '"https://6a217c3e7dbfc33927480252.icod.ai/api"'
+71|6a217c3 | 2026-06-04T14:01:45: } this is the file
+71|6a217c3 | 2026-06-04T14:01:45: Forced re-optimization of dependencies
+71|6a217c3 | 2026-06-04T14:01:45: 
+71|6a217c3 | 2026-06-04T14:01:45:   VITE v5.4.21  ready in 259 ms
+71|6a217c3 | 2026-06-04T14:01:45: 
+71|6a217c3 | 2026-06-04T14:01:45:   ➜  Local:   http://localhost:3198/
+71|6a217c3 | 2026-06-04T14:01:45:   ➜  Network: http://10.42.0.64:3198/
+71|6a217c3 | 2026-06-04T14:07:03: 2:07:03 PM [vite] hmr update /src/index.css, /src/pages/inventory/InventoryDashboard.jsx, /src/pages/inventory/Products.jsx, /src/pages/inventory/StockMovements.jsx, /src/pages/inventory/Analytics.jsx
+71|6a217c3 | 2026-06-04T14:07:24: 2:07:24 PM [vite] hmr update /src/components/ui/Badge.jsx, /src/index.css
+71|6a217c3 | 2026-06-04T14:08:35: 2:08:35 PM [vite] hmr update /src/pages/inventory/InventoryDashboard.jsx, /src/index.css
+71|6a217c3 | 2026-06-04T14:09:47: 2:09:47 PM [vite] hmr update /src/pages/inventory/Products.jsx, /src/index.css
+71|6a217c3 | 2026-06-04T14:10:46: 2:10:46 PM [vite] hmr update /src/pages/inventory/StockMovements.jsx, /src/index.css
+71|6a217c3 | 2026-06-04T14:12:15: 
+
+========================================================================
+[2026-06-05 13:43:39 UTC]  NPM INSTALL CLIENT | skipped
+========================================================================
+deps unchanged — skipping install
+
+========================================================================
+[2026-06-05 13:43:39 UTC]  NPM INSTALL SERVER | skipped
+========================================================================
+deps unchanged — skipping install
+
+========================================================================
+[2026-06-05 13:43:57 UTC]  PM2 LOGS CLIENT | process_found=True
+========================================================================
+[TAILING] Tailing last 50 lines for [6a217c3e7dbfc33927480252--client] process (change the value with --lines option)
+/root/.pm2/logs/6a217c3e7dbfc33927480252--client-error-15.log last 50 lines:
+/root/.pm2/logs/6a217c3e7dbfc33927480252--client-out-15.log last 50 lines:
+15|6a217c3 | 2026-06-05T13:26:35: 
+15|6a217c3 | 2026-06-05T13:26:35: > react-vite-app@1.0.0 start
+15|6a217c3 | 2026-06-05T13:26:35: > vite --force --host 0.0.0.0 --clearScreen false
+15|6a217c3 | 2026-06-05T13:26:35: 
+15|6a217c3 | 2026-06-05T13:26:36: {
+15|6a217c3 | 2026-06-05T13:26:36:   'import.meta.env.VITE_API_URL': '"https://6a217c3e7dbfc33927480252.icod.ai/api"'
+15|6a217c3 | 2026-06-05T13:26:36: } this is the file
+15|6a217c3 | 2026-06-05T13:26:36: Forced re-optimization of dependencies
+15|6a217c3 | 2026-06-05T13:26:36: 
+15|6a217c3 | 2026-06-05T13:26:36:   VITE v5.4.21  ready in 250 ms
+15|6a217c3 | 2026-06-05T13:26:36: 
+15|6a217c3 | 2026-06-05T13:26:36:   ➜  Local:   http://localhost:3198/
+15|6a217c3 | 2026-06-05T13:26:36:   ➜  Network: http://10.42.0.85:3198/
+15|6a217c3 | 2026-06-05T13:43:16: 1:43:16 PM [vite] hmr update /src/components/ui/TopHeader.jsx, /src/index.css
+15|6a217c3 | 2026-06-05T13:43:39: 
+15|6a217c3 | 2026-06-05T13:43:39: > react-vite-app@1.0.0 start
+15|6a217c3 | 2026-06-05T13:43:39: > vite --force --host 0.0.0.0 --clearScreen false
+15|6a217c3 | 2026-06-05T13:43:39: 
+15|6a217c3 | 2026-06-05T13:43:39: {
+15|6a217c3 | 2026-06-05T13:43:39:   'import.meta.env.VITE_API_URL': '"https://6a217c3e7dbfc33927480252.icod.ai/api"'
+15|6a217c3 | 2026-06-05T13:43:39: } this is the file
+15|6a217c3 | 2026-06-05T13:43:39: Forced re-optimization of dependencies
+15|6a217c3 | 2026-06-05T13:43:39: 
+15|6a217c3 | 2026-06-05T13:43:39:   VITE v5.4.21  ready in 240 ms
+15|6a217c3 | 2026-06-05T13:43:39: 
+15|6a217c3 | 2026-06-05T13:43:39:   ➜  Local:   http://localhost:3198/
+15|6a217c3 | 2026-06-05T13:43:39:   ➜  Network: http://10.42.0.85:3198/

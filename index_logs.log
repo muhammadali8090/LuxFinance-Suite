@@ -1,0 +1,133 @@
+
+========================================================================
+[2026-06-04 13:37:53 UTC]
+========================================================================
+REQUEST: 47b5971fd418
+OPERATION: reindex (31 file(s) submitted)
+
+INDEXED (30):
+  + .kilocode/package-lock.json  [1 chunk(s)]
+  + .kilocode/package.json  [1 chunk(s)]
+  + client/src/components/ui/AnimatedNumber.jsx  [1 chunk(s)]
+  + client/src/components/ui/Badge.jsx  [1 chunk(s)]
+  + client/src/components/ui/DashboardLayout.jsx  [1 chunk(s)]
+  + client/src/components/ui/DataTable.jsx  [1 chunk(s)]
+  + client/src/components/ui/GlassCard.jsx  [1 chunk(s)]
+  + client/src/components/ui/KPICard.jsx  [1 chunk(s)]
+  + client/src/components/ui/PageHeader.jsx  [1 chunk(s)]
+  + client/src/components/ui/SearchBar.jsx  [1 chunk(s)]
+  + client/src/components/ui/Sidebar.jsx  [1 chunk(s)]
+  + client/src/components/ui/TopHeader.jsx  [2 chunk(s)]
+  + client/src/data/accountingData.js  [1 chunk(s)]
+  + client/src/data/expensesData.js  [1 chunk(s)]
+  + client/src/data/inventoryData.js  [1 chunk(s)]
+  + client/src/pages/accounting/AccountingDashboard.jsx  [3 chunk(s)]
+  + client/src/pages/accounting/ChartOfAccounts.jsx  [1 chunk(s)]
+  + client/src/pages/accounting/JournalEntries.jsx  [2 chunk(s)]
+  + client/src/pages/accounting/ProfitLoss.jsx  [1 chunk(s)]
+  + client/src/pages/expenses/Budgets.jsx  [3 chunk(s)]
+  + client/src/pages/expenses/ExpenseDashboard.jsx  [3 chunk(s)]
+  + client/src/pages/expenses/Records.jsx  [1 chunk(s)]
+  + client/src/pages/expenses/Reports.jsx  [2 chunk(s)]
+  + client/src/pages/inventory/Analytics.jsx  [2 chunk(s)]
+  + client/src/pages/inventory/InventoryDashboard.jsx  [2 chunk(s)]
+  + client/src/pages/inventory/Products.jsx  [1 chunk(s)]
+  + client/src/pages/inventory/StockMovements.jsx  [1 chunk(s)]
+  + client/package.json  [1 chunk(s)]
+  + client/src/App.jsx  [1 chunk(s)]
+  + client/src/index.css  [1 chunk(s)]
+
+SKIPPED / UNCHANGED (1):
+  ~ .kilocode/.gitignore
+
+PHASE TIMINGS:
+  phase1_prepare: 0.181s
+  phase2_enrich: 9.916s
+  phase3_embed: 2.514s
+  phase4_write: 7.799s
+  total: 20.506s
+
+TOKENS: enrichment=37500in/7659out  embeddings=30950in
+
+========================================================================
+[2026-06-04 13:56:59 UTC]
+========================================================================
+REQUEST: 299e22b59a09
+OPERATION: reindex (6 file(s) submitted)
+
+INDEXED (6):
+  + client/src/components/ui/Badge.jsx  [1 chunk(s)]
+  + client/src/data/accountingData.js  [1 chunk(s)]
+  + client/src/pages/accounting/AccountingDashboard.jsx  [3 chunk(s)]
+  + client/src/pages/accounting/ChartOfAccounts.jsx  [2 chunk(s)]
+  + client/src/pages/accounting/JournalEntries.jsx  [2 chunk(s)]
+  + client/src/pages/accounting/ProfitLoss.jsx  [3 chunk(s)]
+
+PHASE TIMINGS:
+  phase1_prepare: 0.037s
+  phase2_enrich: 3.683s
+  phase3_embed: 0.93s
+  phase4_write: 2.407s
+  total: 7.066s
+
+TOKENS: enrichment=9764in/1912out  embeddings=18776in
+
+========================================================================
+[2026-06-04 14:02:12 UTC]
+========================================================================
+REQUEST: d4c9002798fe
+OPERATION: reindex (2 file(s) submitted)
+
+INDEXED (2):
+  + client/src/components/ui/DashboardLayout.jsx  [1 chunk(s)]
+  + client/src/components/ui/Sidebar.jsx  [1 chunk(s)]
+
+PHASE TIMINGS:
+  phase1_prepare: 0.013s
+  phase2_enrich: 3.042s
+  phase3_embed: 0.881s
+  phase4_write: 1.688s
+  total: 5.634s
+
+TOKENS: enrichment=1792in/408out  embeddings=1549in
+
+========================================================================
+[2026-06-04 14:14:29 UTC]
+========================================================================
+REQUEST: 526725a0ce29
+OPERATION: reindex (6 file(s) submitted)
+
+INDEXED (6):
+  + client/src/components/ui/Badge.jsx  [1 chunk(s)]
+  + client/src/data/inventoryData.js  [1 chunk(s)]
+  + client/src/pages/inventory/Analytics.jsx  [4 chunk(s)]
+  + client/src/pages/inventory/InventoryDashboard.jsx  [4 chunk(s)]
+  + client/src/pages/inventory/Products.jsx  [2 chunk(s)]
+  + client/src/pages/inventory/StockMovements.jsx  [3 chunk(s)]
+
+PHASE TIMINGS:
+  phase1_prepare: 0.041s
+  phase2_enrich: 4.33s
+  phase3_embed: 2.043s
+  phase4_write: 2.357s
+  total: 8.79s
+
+TOKENS: enrichment=10443in/2363out  embeddings=20406in
+
+========================================================================
+[2026-06-05 13:44:07 UTC]
+========================================================================
+REQUEST: d3ecf8d24769
+OPERATION: reindex (1 file(s) submitted)
+
+INDEXED (1):
+  + client/src/components/ui/TopHeader.jsx  [2 chunk(s)]
+
+PHASE TIMINGS:
+  phase1_prepare: 0.012s
+  phase2_enrich: 3.249s
+  phase3_embed: 0.638s
+  phase4_write: 2.341s
+  total: 6.245s
+
+TOKENS: enrichment=1911in/340out  embeddings=1423in

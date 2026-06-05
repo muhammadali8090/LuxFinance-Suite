@@ -1,0 +1,996 @@
+
+========================================================================
+[2026-06-04 13:24:38 UTC]  CONTEXT ASSEMBLY OUTPUT | request_id=47b5971fd418 intent=generation
+========================================================================
+--- context_summary ---
+Read client/package.json and server/package.json to confirm available dependencies (React 18, Vite, TailwindCSS, Framer Motion, Lucide React, react-router-dom v6, axios). No Recharts present — agent must add it. No backend needed for this front-end-only generation task.
+
+--- enriched_prompt (8669 chars) ---
+Build a modern, premium Accounting, Inventory & Expense Management SaaS platform — front-end only (no backend required). Use React + Vite, TailwindCSS, Framer Motion, Lucide React, and Recharts (install if not present). All data is static/in-memory — no API calls needed. Check available deps at @/client/package.json.
+
+---
+
+## DESIGN SYSTEM (apply globally)
+
+**Palette:**
+- Background: `#0A0E1A` (deep navy base)
+- Surface cards: `rgba(255,255,255,0.04)` with `backdrop-blur-xl` border `rgba(255,255,255,0.08)` — glassmorphism
+- Primary accent: `#6C63FF` (electric indigo)
+- Secondary accent: `#00D9C0` (teal/mint)
+- Danger: `#FF4D6D`
+- Warning: `#FFB347`
+- Success: `#00C896`
+- Text primary: `#F0F4FF`
+- Text muted: `#8892B0`
+- Border subtle: `rgba(255,255,255,0.06)`
+
+**Typography:**
+- Import Inter from Google Fonts (or use system sans)
+- Headings: font-weight 700, letter-spacing -0.02em
+- KPI values: font-size 2.5rem, font-weight 800
+- Labels/captions: 0.75rem, muted color, uppercase tracking-widest
+
+**Effects:**
+- All cards: `border border-white/[0.07] bg-white/[0.04] backdrop-blur-xl rounded-2xl`
+- Hover on cards: subtle `bg-white/[0.07]` + `translateY(-2px)` with 200ms ease transition
+- Sidebar active item: left 3px indigo border + `bg-indigo-500/10`
+- Buttons: gradient `from-indigo-500 to-purple-600`, rounded-xl, shadow-lg on hover
+- Charts: use `#6C63FF`, `#00D9C0`, `#FF4D6D`, `#FFB347` as series colors
+- Animated number counters on KPI cards (framer-motion useMotionValue + useSpring or simple animated count on mount)
+- Smooth page transitions: framer-motion `AnimatePresence` with `opacity` + `translateY` entrance
+
+---
+
+## APP STRUCTURE
+
+**Entry:** `@/client/src/main.jsx` → renders `<App />`
+
+**Routing** (`react-router-dom v6`):
+```
+/                        → redirect to /accounting
+/accounting              → Accounting Dashboard
+/accounting/chart-of-accounts
+/accounting/journal-entries
+/accounting/profit-loss
+/inventory               → Inventory Dashboard
+/inventory/products
+/inventory/stock-movements
+/inventory/analytics
+/expenses                → Expense Dashboard
+/expenses/records
+/expenses/budgets
+/expenses/reports
+```
+
+**Layout:** Persistent sidebar + top header. Sidebar: 260px wide, `#0D1121` bg, logo at top ("Finova" with indigo gradient icon), nav sections for each module with sub-items collapsible. Top header: breadcrumb, search bar, notification bell, user avatar.
+
+---
+
+## FEATURE 1: ACCOUNTING MANAGEMENT
+
+### `/accounting` — Dashboard
+**KPI Row (4 cards, animated on mount):**
+- Total Revenue: $2,847,350 (+12.4% vs last month)
+- Net Profit: $634,820 (+8.7%)
+- Cash Balance: $1,203,445 (+3.2%)
+- Outstanding Payments: $287,600 (-5.1%)
+
+**Charts (2 side by side):**
+- Revenue vs Expenses line chart (12 months Jan–Dec, realistic monthly values ~180k–320k revenue, ~120k–210k expenses)
+- Profit margin area chart (monthly %, ranging 18–28%)
+
+**Recent Journal Entries table (5 rows):** columns: Date, Entry #, Description, Debit, Credit, Status (Posted/Draft)
+
+**P&L Summary card:** Revenue, COGS, Gross Profit, Operating Expenses, EBITDA, Net Income with colored deltas
+
+### `/accounting/chart-of-accounts`
+Full table with columns: Account Code, Account Name, Type (Asset/Liability/Equity/Revenue/Expense), Balance, Last Updated. 20+ sample accounts. Top bar: search, filter by type dropdown, "+ New Account" button. Row hover highlight. Sortable column headers.
+
+### `/accounting/journal-entries`
+Table: Entry #, Date, Description, Accounts Involved, Total Debit, Total Credit, Status badge (Posted=green, Draft=yellow, Void=red), Actions. 15+ entries. Filters: date range picker (UI only), status filter, search. Expandable row to show debit/credit lines.
+
+### `/accounting/profit-loss`
+Period selector (Monthly/Quarterly/Yearly toggle). Full P&L statement layout as a structured table/report: Revenue section, COGS section, Gross Profit, Operating Expenses breakdown (Salaries, Rent, Marketing, etc.), EBITDA, Taxes, Net Income. Each line has current period, prior period, and % change columns. Export button (UI only).
+
+---
+
+## FEATURE 2: INVENTORY MANAGEMENT
+
+### `/inventory` — Dashboard
+**KPI Row (4 cards):**
+- Total SKUs: 1,284 (+23 this month)
+- Inventory Value: $4,127,800
+- Low Stock Items: 47 (warning color)
+- Out of Stock: 12 (danger color)
+
+**Charts:**
+- Inventory value by category donut chart (Electronics 35%, Apparel 20%, Furniture 15%, Food & Bev 18%, Other 12%)
+- Stock movement bar chart (Inbound vs Outbound, last 6 months)
+
+**Low Stock Alerts table (top 5):** SKU, Product Name, Category, Current Stock, Reorder Point, Status badge
+
+### `/inventory/products`
+Product inventory table with: SKU, Product Image placeholder (colored initial avatar), Product Name, Category, Unit Price, Stock Qty, Reorder Point, Status (In Stock/Low Stock/Out of Stock as badges), Actions (Edit/View icons). 20+ products. Top bar: search, category filter, status filter, "+ Add Product" button. Pagination (UI only, show page controls).
+
+### `/inventory/stock-movements`
+Table: Date, SKU, Product Name, Movement Type (Inbound/Outbound/Adjustment — colored badges), Quantity, Reference #, Notes. 25+ entries. Filters: movement type, date range, search.
+
+### `/inventory/analytics`
+Full analytics page with:
+- Top 10 products by inventory value (horizontal bar chart)
+- Monthly stock turnover rate line chart
+- Category distribution (same donut as dashboard but bigger with legend)
+- A summary metrics row: Avg Days in Stock, Turnover Ratio, Carrying Cost, Dead Stock %
+
+---
+
+## FEATURE 3: EXPENSE MANAGEMENT
+
+### `/expenses` — Dashboard
+**KPI Row (4 cards):**
+- Total Expenses (MTD): $284,350
+- Approved: $231,800 (success)
+- Pending Approval: $38,200 (warning)
+- Rejected: $14,350 (danger)
+
+**Charts:**
+- Monthly expense trend line chart (12 months)
+- Expense by category donut: Travel 22%, Software 18%, Office 15%, Marketing 25%, Other 20%
+
+**Recent Expenses table (top 5):** Date, Description, Category, Amount, Submitted By, Status badge
+
+**Budget Utilization mini-cards (3):** Marketing Budget 78% used (progress bar), IT Budget 45% used, Operations 91% used (danger color on near-limit)
+
+### `/expenses/records`
+Full expense records table: Date, Expense ID, Description, Category (colored badge), Amount, Payment Method, Submitted By, Approval Status (Approved/Pending/Rejected badges), Actions. 25+ records. Filters: category, status, date range, search. Bulk select checkboxes. "+ New Expense" button.
+
+### `/expenses/budgets`
+Budget management page: table of budgets per department/category with columns: Budget Name, Period, Allocated, Spent, Remaining, Utilization % (progress bar inline), Status. 10+ budget lines. Visual summary at top: Total Budget vs Total Spent as a large progress indicator.
+
+### `/expenses/reports`
+Expense report generator (UI only): period selector, category multi-select, department filter. Below: a rendered report view with summary stats, a full bar chart (expense by category for selected period), a month-by-month breakdown table, and a "Download PDF" button (UI only, shows toast "Report exported").
+
+---
+
+## IMPLEMENTATION NOTES
+
+1. **Install Recharts** in client: add `"recharts": "^2.12.0"` — the agent should add it to package.json and use it for all charts.
+2. Create a `@/client/src/data/` folder with separate JS files for each module's sample data (accountingData.js, inventoryData.js, expensesData.js) — realistic, plentiful data.
+3. Create a `@/client/src/components/ui/` folder with reusable: `KPICard.jsx`, `GlassCard.jsx`, `Badge.jsx`, `SearchBar.jsx`, `DataTable.jsx`, `PageHeader.jsx`, `Sidebar.jsx`, `TopHeader.jsx`.
+4. All charts use `ResponsiveContainer` from Recharts, styled with the design system colors, custom tooltips with dark glass background.
+5. Framer Motion: wrap all page components with a `<motion.div>` entrance animation (`initial={{ opacity:0, y:20 }}` → `animate={{ opacity:1, y:0 }}`). KPI numbers animate from 0 to final value on mount.
+6. TailwindCSS config: extend with the custom colors above, enable the `backdrop-blur` utilities. Configure dark mode as `class` strategy.
+7. Sidebar navigation: collapsible sub-menus per module, animated with framer-motion `height` expand/collapse. Active route highlighted.
+8. Responsive: sidebar collapses to icon-only on md, hidden on mobile with hamburger toggle.
+9. All tables: sticky header, alternating row subtle bg, hover row highlight, overflow-x-auto.
+10. Status badges: pill shape, colored bg at 15% opacity + matching text color.
+11. The app should be visually stunning and production-ready — no placeholder lorem ipsum, all data must be realistic financial/inventory/expense data.
+
+
+========================================================================
+[2026-06-04 13:24:38 UTC]  PASSING TO EXECUTION ORCHESTRATOR | request_id=47b5971fd418 intent=generation
+========================================================================
+Build a modern, premium Accounting, Inventory & Expense Management SaaS platform — front-end only (no backend required). Use React + Vite, TailwindCSS, Framer Motion, Lucide React, and Recharts (install if not present). All data is static/in-memory — no API calls needed. Check available deps at @/client/package.json.
+
+---
+
+## DESIGN SYSTEM (apply globally)
+
+**Palette:**
+- Background: `#0A0E1A` (deep navy base)
+- Surface cards: `rgba(255,255,255,0.04)` with `backdrop-blur-xl` border `rgba(255,255,255,0.08)` — glassmorphism
+- Primary accent: `#6C63FF` (electric indigo)
+- Secondary accent: `#00D9C0` (teal/mint)
+- Danger: `#FF4D6D`
+- Warning: `#FFB347`
+- Success: `#00C896`
+- Text primary: `#F0F4FF`
+- Text muted: `#8892B0`
+- Border subtle: `rgba(255,255,255,0.06)`
+
+**Typography:**
+- Import Inter from Google Fonts (or use system sans)
+- Headings: font-weight 700, letter-spacing -0.02em
+- KPI values: font-size 2.5rem, font-weight 800
+- Labels/captions: 0.75rem, muted color, uppercase tracking-widest
+
+**Effects:**
+- All cards: `border border-white/[0.07] bg-white/[0.04] backdrop-blur-xl rounded-2xl`
+- Hover on cards: subtle `bg-white/[0.07]` + `translateY(-2px)` with 200ms ease transition
+- Sidebar active item: left 3px indigo border + `bg-indigo-500/10`
+- Buttons: gradient `from-indigo-500 to-purple-600`, rounded-xl, shadow-lg on hover
+- Charts: use `#6C63FF`, `#00D9C0`, `#FF4D6D`, `#FFB347` as series colors
+- Animated number counters on KPI cards (framer-motion useMotionValue + useSpring or simple animated count on mount)
+- Smooth page transitions: framer-motion `AnimatePresence` with `opacity` + `translateY` entrance
+
+---
+
+## APP STRUCTURE
+
+**Entry:** `@/client/src/main.jsx` → renders `<App />`
+
+**Routing** (`react-router-dom v6`):
+```
+/                        → redirect to /accounting
+/accounting              → Accounting Dashboard
+/accounting/chart-of-accounts
+/accounting/journal-entries
+/accounting/profit-loss
+/inventory               → Inventory Dashboard
+/inventory/products
+/inventory/stock-movements
+/inventory/analytics
+/expenses                → Expense Dashboard
+/expenses/records
+/expenses/budgets
+/expenses/reports
+```
+
+**Layout:** Persistent sidebar + top header. Sidebar: 260px wide, `#0D1121` bg, logo at top ("Finova" with indigo gradient icon), nav sections for each module with sub-items collapsible. Top header: breadcrumb, search bar, notification bell, user avatar.
+
+---
+
+## FEATURE 1: ACCOUNTING MANAGEMENT
+
+### `/accounting` — Dashboard
+**KPI Row (4 cards, animated on mount):**
+- Total Revenue: $2,847,350 (+12.4% vs last month)
+- Net Profit: $634,820 (+8.7%)
+- Cash Balance: $1,203,445 (+3.2%)
+- Outstanding Payments: $287,600 (-5.1%)
+
+**Charts (2 side by side):**
+- Revenue vs Expenses line chart (12 months Jan–Dec, realistic monthly values ~180k–320k revenue, ~120k–210k expenses)
+- Profit margin area chart (monthly %, ranging 18–28%)
+
+**Recent Journal Entries table (5 rows):** columns: Date, Entry #, Description, Debit, Credit, Status (Posted/Draft)
+
+**P&L Summary card:** Revenue, COGS, Gross Profit, Operating Expenses, EBITDA, Net Income with colored deltas
+
+### `/accounting/chart-of-accounts`
+Full table with columns: Account Code, Account Name, Type (Asset/Liability/Equity/Revenue/Expense), Balance, Last Updated. 20+ sample accounts. Top bar: search, filter by type dropdown, "+ New Account" button. Row hover highlight. Sortable column headers.
+
+### `/accounting/journal-entries`
+Table: Entry #, Date, Description, Accounts Involved, Total Debit, Total Credit, Status badge (Posted=green, Draft=yellow, Void=red), Actions. 15+ entries. Filters: date range picker (UI only), status filter, search. Expandable row to show debit/credit lines.
+
+### `/accounting/profit-loss`
+Period selector (Monthly/Quarterly/Yearly toggle). Full P&L statement layout as a structured table/report: Revenue section, COGS section, Gross Profit, Operating Expenses breakdown (Salaries, Rent, Marketing, etc.), EBITDA, Taxes, Net Income. Each line has current period, prior period, and % change columns. Export button (UI only).
+
+---
+
+## FEATURE 2: INVENTORY MANAGEMENT
+
+### `/inventory` — Dashboard
+**KPI Row (4 cards):**
+- Total SKUs: 1,284 (+23 this month)
+- Inventory Value: $4,127,800
+- Low Stock Items: 47 (warning color)
+- Out of Stock: 12 (danger color)
+
+**Charts:**
+- Inventory value by category donut chart (Electronics 35%, Apparel 20%, Furniture 15%, Food & Bev 18%, Other 12%)
+- Stock movement bar chart (Inbound vs Outbound, last 6 months)
+
+**Low Stock Alerts table (top 5):** SKU, Product Name, Category, Current Stock, Reorder Point, Status badge
+
+### `/inventory/products`
+Product inventory table with: SKU, Product Image placeholder (colored initial avatar), Product Name, Category, Unit Price, Stock Qty, Reorder Point, Status (In Stock/Low Stock/Out of Stock as badges), Actions (Edit/View icons). 20+ products. Top bar: search, category filter, status filter, "+ Add Product" button. Pagination (UI only, show page controls).
+
+### `/inventory/stock-movements`
+Table: Date, SKU, Product Name, Movement Type (Inbound/Outbound/Adjustment — colored badges), Quantity, Reference #, Notes. 25+ entries. Filters: movement type, date range, search.
+
+### `/inventory/analytics`
+Full analytics page with:
+- Top 10 products by inventory value (horizontal bar chart)
+- Monthly stock turnover rate line chart
+- Category distribution (same donut as dashboard but bigger with legend)
+- A summary metrics row: Avg Days in Stock, Turnover Ratio, Carrying Cost, Dead Stock %
+
+---
+
+## FEATURE 3: EXPENSE MANAGEMENT
+
+### `/expenses` — Dashboard
+**KPI Row (4 cards):**
+- Total Expenses (MTD): $284,350
+- Approved: $231,800 (success)
+- Pending Approval: $38,200 (warning)
+- Rejected: $14,350 (danger)
+
+**Charts:**
+- Monthly expense trend line chart (12 months)
+- Expense by category donut: Travel 22%, Software 18%, Office 15%, Marketing 25%, Other 20%
+
+**Recent Expenses table (top 5):** Date, Description, Category, Amount, Submitted By, Status badge
+
+**Budget Utilization mini-cards (3):** Marketing Budget 78% used (progress bar), IT Budget 45% used, Operations 91% used (danger color on near-limit)
+
+### `/expenses/records`
+Full expense records table: Date, Expense ID, Description, Category (colored badge), Amount, Payment Method, Submitted By, Approval Status (Approved/Pending/Rejected badges), Actions. 25+ records. Filters: category, status, date range, search. Bulk select checkboxes. "+ New Expense" button.
+
+### `/expenses/budgets`
+Budget management page: table of budgets per department/category with columns: Budget Name, Period, Allocated, Spent, Remaining, Utilization % (progress bar inline), Status. 10+ budget lines. Visual summary at top: Total Budget vs Total Spent as a large progress indicator.
+
+### `/expenses/reports`
+Expense report generator (UI only): period selector, category multi-select, department filter. Below: a rendered report view with summary stats, a full bar chart (expense by category for selected period), a month-by-month breakdown table, and a "Download PDF" button (UI only, shows toast "Report exported").
+
+---
+
+## IMPLEMENTATION NOTES
+
+1. **Install Recharts** in client: add `"recharts": "^2.12.0"` — the agent should add it to package.json and use it for all charts.
+2. Create a `@/client/src/data/` folder with separate JS files for each module's sample data (accountingData.js, inventoryData.js, expensesData.js) — realistic, plentiful data.
+3. Create a `@/client/src/components/ui/` folder with reusable: `KPICard.jsx`, `GlassCard.jsx`, `Badge.jsx`, `SearchBar.jsx`, `DataTable.jsx`, `PageHeader.jsx`, `Sidebar.jsx`, `TopHeader.jsx`.
+4. All charts use `ResponsiveContainer` from Recharts, styled with the design system colors, custom tooltips with dark glass background.
+5. Framer Motion: wrap all page components with a `<motion.div>` entrance animation (`initial={{ opacity:0, y:20 }}` → `animate={{ opacity:1, y:0 }}`). KPI numbers animate from 0 to final value on mount.
+6. TailwindCSS config: extend with the custom colors above, enable the `backdrop-blur` utilities. Configure dark mode as `class` strategy.
+7. Sidebar navigation: collapsible sub-menus per module, animated with framer-motion `height` expand/collapse. Active route highlighted.
+8. Responsive: sidebar collapses to icon-only on md, hidden on mobile with hamburger toggle.
+9. All tables: sticky header, alternating row subtle bg, hover row highlight, overflow-x-auto.
+10. Status badges: pill shape, colored bg at 15% opacity + matching text color.
+11. The app should be visually stunning and production-ready — no placeholder lorem ipsum, all data must be realistic financial/inventory/expense data.
+
+
+========================================================================
+[2026-06-04 13:45:23 UTC]  CONTEXT ASSEMBLY OUTPUT | request_id=299e22b59a09 intent=edit
+========================================================================
+--- context_summary ---
+Explored full project structure and read all four existing accounting pages (AccountingDashboard, ChartOfAccounts, JournalEntries, ProfitLoss) plus the accountingData.js file via vector DB to understand current implementation details, data shapes, component patterns, and chart configurations before assembling the enhancement directive.
+
+--- enriched_prompt (8097 chars) ---
+Completely rebuild and significantly enhance the entire Accounting Management module (Feature 1) with a premium, polished, enterprise-grade design. The goal is a dramatic upgrade across ALL four accounting pages and the shared data file — making them feel like a world-class SaaS financial platform.
+
+---
+
+## FILES TO REBUILD
+
+### 1. `@/client/src/data/accountingData.js`
+Expand the data file significantly:
+- **kpiData**: Keep Revenue, Net Profit, Cash Balance, Outstanding Payments — but add richer metadata: sparkline trend arrays (7 data points each), icons (use lucide-react icon names as strings), color accents per card, and sub-labels (e.g. "YTD 2026", "vs last month")
+- **revenueExpensesData**: Expand to 24 months of data with a `netProfit` field on each entry
+- **profitMarginData**: Add `grossMargin` and `operatingMargin` alongside `netMargin` for each month
+- **cashFlowData**: NEW — 12 months of operating, investing, financing cash flow data
+- **journalEntries**: Expand to 15 entries with more variety — include vendors, clients, payroll, tax, depreciation. Add `type` field (Debit/Credit), `account`, `reference`, `amount` fields. Include statuses: Posted, Draft, Pending Review
+- **plSummary**: Keep existing but add quarterly breakdown (Q1–Q4) for each metric
+- **chartOfAccounts**: Already rich — keep all 24 accounts, add a `subtype` field and `ytdChange` percentage
+- **profitLossData**: Expand with more line items and add Annual column data alongside Monthly/Quarterly
+- Add **topVendors** array (name, amount, invoices, status) — 8 entries
+- Add **cashFlowStatement** structured data for the dashboard widget
+
+---
+
+### 2. `@/client/src/pages/accounting/AccountingDashboard.jsx`
+Full premium redesign:
+
+**KPI Row** — 4 cards in a grid, each with:
+- Large animated number (use AnimatedNumber)
+- Trend badge (↑/↓ with %, colored green/red)
+- A small 7-point sparkline chart (use Recharts LineChart in a 80×40 container, no axes, no grid, just the colored line) embedded in the card
+- Accent left-border color unique per card (Revenue=#6C63FF, Profit=#00C896, Cash=#00D9C0, Outstanding=#FF4D6D)
+- Sub-label in muted text below the value
+
+**Charts Section** — 3 charts in a 2+1 layout:
+- **Revenue vs Expenses vs Net Profit** (ComposedChart): bars for Revenue and Expenses, line overlay for Net Profit — 24 months, with a month range selector (toggle: 6M / 12M / 24M) that filters the visible data
+- **Profit Margin Trends** (AreaChart): three stacked area lines for Gross, Operating, Net margin — with legend, gradient fills, and a tooltip showing all 3 values
+- **Cash Flow Breakdown** (BarChart stacked): Operating / Investing / Financing bars stacked per month, 12 months, with a legend
+
+**P&L Summary Widget** — premium horizontal metric strip with 6 items (Revenue, COGS, Gross Profit, OpEx, EBITDA, Net Income), each showing current value + YoY delta badge — use a subtle separator between items
+
+**Recent Journal Entries table** — show 8 entries, styled with:
+- Color-coded status badge (Posted=green, Draft=amber, Pending=blue)
+- Debit/Credit columns with monospace font
+- Row hover highlight
+- "View All" link button
+
+**Quick Stats Row** at the bottom — 3 glass cards:
+- Top Accounts by Balance (mini bar chart, horizontal, 5 accounts)
+- Cash Flow vs Prior Year (two KPI comparisons)
+- Outstanding Payments breakdown (donut chart, 3 aging buckets: Current, 30-60 days, 60+ days)
+
+---
+
+### 3. `@/client/src/pages/accounting/ChartOfAccounts.jsx`
+Complete premium rebuild:
+
+**Header section**: Account count summary bar showing totals by type (Assets, Liabilities, Equity, Revenue, Expenses) as clickable filter chips with counts
+
+**Filter bar**: 
+- Search input (filter by name or code)
+- Type filter dropdown (All / Asset / Liability / Equity / Revenue / Expense)
+- Balance filter (All / Positive / Negative / Zero)
+- "Add Account" button (UI only)
+
+**Grouped table display**: Accounts grouped by type with a collapsible section header per group showing the group total. Each group has a subtle background tint.
+
+Each row shows:
+- Account code (monospace, accent color)
+- Account name + subtype below it in smaller text
+- Type badge (color-coded: Asset=blue, Liability=red, Equity=purple, Revenue=green, Expense=amber)
+- Balance (formatted as currency, negative in red)
+- YTD Change % with arrow indicator
+- Last updated date
+- Action icons: Edit, View (icon buttons, no click needed)
+
+**Summary footer**: Total Assets vs Total Liabilities+Equity, showing balance check (Assets = Liab + Equity) with a green checkmark if balanced
+
+---
+
+### 4. `@/client/src/pages/accounting/JournalEntries.jsx`
+Complete premium rebuild:
+
+**Header**: Shows total entries, total debits, total credits as a summary strip
+
+**Filter/Action bar**:
+- Date range quick-select (Today / This Week / This Month / Custom)
+- Status filter chips (All / Posted / Draft / Pending Review)
+- Search by description, reference, or account
+- "New Entry" button (UI only, no modal needed — just a styled button)
+
+**Entries list**: NOT a flat table — use an **accordion/expandable row** design:
+- Each row shows: Entry ID, Date, Description, Total Amount, Status badge, and an expand chevron
+- Expanding a row reveals the debit/credit line items in a nested sub-table (Account | Debit | Credit | Notes)
+- Show 3 entries pre-expanded by default to demonstrate the pattern
+- Each expanded row has a subtle indent and a slightly different background
+
+**Pagination controls**: Previous/Next with page count display (even if static)
+
+**Summary strip at bottom**: Total Posted, Total Draft, Total Pending entries count
+
+---
+
+### 5. `@/client/src/pages/accounting/ProfitLoss.jsx`
+Complete premium rebuild:
+
+**Period selector**: Monthly / Quarterly / Annual toggle (already exists — keep and enhance)
+
+**Year selector**: 2024 / 2025 / 2026 dropdown alongside the period toggle
+
+**Export button**: Keep existing, make it more prominent
+
+**Statement table** — dramatically improve the visual hierarchy:
+- Section headers (Revenue, Cost of Goods Sold, Gross Profit, Operating Expenses, EBITDA, Net Income) with bold formatting and subtle background tint
+- Sub-items indented under each section
+- Current period column, Prior period column, $ Change column, % Change column (4 columns)
+- Positive changes in #00C896, negative in #FF4D6D
+- Net Income row highlighted with a full-row gradient background and larger text
+- Alternating row subtle backgrounds for readability
+
+**Waterfall visualization**: Below the table, add a horizontal waterfall/funnel chart showing the flow: Revenue → COGS → Gross Profit → OpEx → EBITDA → Net Income, with bars diminishing in size and labeled with values (use Recharts BarChart with custom shapes or a composed chart)
+
+**KPI summary row** at top of page (before table):
+- 4 mini cards: Revenue, Gross Margin %, EBITDA Margin %, Net Margin % — with period-over-period comparison
+
+---
+
+## DESIGN REQUIREMENTS (apply to ALL pages)
+
+- Dark theme: bg `#0D1121`, glass cards `rgba(255,255,255,0.04)` with `border rgba(255,255,255,0.08)`
+- Typography: Inter or system-ui, headings in `#F0F4FF`, body in `#CBD5E1`, muted in `#8892B0`
+- All chart tooltips: dark glass background `rgba(13,17,33,0.95)`, rounded-xl, border `rgba(255,255,255,0.1)`
+- Recharts colors palette: `#6C63FF`, `#00D9C0`, `#00C896`, `#FF4D6D`, `#F59E0B`, `#3B82F6`
+- All page transitions: `motion.div` with `initial={{ opacity:0, y:20 }} animate={{ opacity:1, y:0 }} transition={{ duration: 0.4 }}`
+- Staggered card animations: each KPI card delays by `index * 0.08`
+- Hover effects on rows: `hover:bg-white/[0.03]` transition
+- Responsive: all grids collapse to 1 column on mobile, tables scroll horizontally on small screens (overflow-x-auto wrapper)
+- Use GlassCard, KPICard, PageHeader, Badge, AnimatedNumber, SearchBar, DataTable from `@/client/src/components/ui/`
+- Check available packages at `@/client/package.json`
+
+All data must be realistic and internally consistent — dollar amounts, percentages, and trends should all tell a coherent financial story for a mid-sized SaaS company doing ~$2.8M annual revenue.
+
+========================================================================
+[2026-06-04 13:45:23 UTC]  PASSING TO EXECUTION ORCHESTRATOR | request_id=299e22b59a09 intent=edit
+========================================================================
+Completely rebuild and significantly enhance the entire Accounting Management module (Feature 1) with a premium, polished, enterprise-grade design. The goal is a dramatic upgrade across ALL four accounting pages and the shared data file — making them feel like a world-class SaaS financial platform.
+
+---
+
+## FILES TO REBUILD
+
+### 1. `@/client/src/data/accountingData.js`
+Expand the data file significantly:
+- **kpiData**: Keep Revenue, Net Profit, Cash Balance, Outstanding Payments — but add richer metadata: sparkline trend arrays (7 data points each), icons (use lucide-react icon names as strings), color accents per card, and sub-labels (e.g. "YTD 2026", "vs last month")
+- **revenueExpensesData**: Expand to 24 months of data with a `netProfit` field on each entry
+- **profitMarginData**: Add `grossMargin` and `operatingMargin` alongside `netMargin` for each month
+- **cashFlowData**: NEW — 12 months of operating, investing, financing cash flow data
+- **journalEntries**: Expand to 15 entries with more variety — include vendors, clients, payroll, tax, depreciation. Add `type` field (Debit/Credit), `account`, `reference`, `amount` fields. Include statuses: Posted, Draft, Pending Review
+- **plSummary**: Keep existing but add quarterly breakdown (Q1–Q4) for each metric
+- **chartOfAccounts**: Already rich — keep all 24 accounts, add a `subtype` field and `ytdChange` percentage
+- **profitLossData**: Expand with more line items and add Annual column data alongside Monthly/Quarterly
+- Add **topVendors** array (name, amount, invoices, status) — 8 entries
+- Add **cashFlowStatement** structured data for the dashboard widget
+
+---
+
+### 2. `@/client/src/pages/accounting/AccountingDashboard.jsx`
+Full premium redesign:
+
+**KPI Row** — 4 cards in a grid, each with:
+- Large animated number (use AnimatedNumber)
+- Trend badge (↑/↓ with %, colored green/red)
+- A small 7-point sparkline chart (use Recharts LineChart in a 80×40 container, no axes, no grid, just the colored line) embedded in the card
+- Accent left-border color unique per card (Revenue=#6C63FF, Profit=#00C896, Cash=#00D9C0, Outstanding=#FF4D6D)
+- Sub-label in muted text below the value
+
+**Charts Section** — 3 charts in a 2+1 layout:
+- **Revenue vs Expenses vs Net Profit** (ComposedChart): bars for Revenue and Expenses, line overlay for Net Profit — 24 months, with a month range selector (toggle: 6M / 12M / 24M) that filters the visible data
+- **Profit Margin Trends** (AreaChart): three stacked area lines for Gross, Operating, Net margin — with legend, gradient fills, and a tooltip showing all 3 values
+- **Cash Flow Breakdown** (BarChart stacked): Operating / Investing / Financing bars stacked per month, 12 months, with a legend
+
+**P&L Summary Widget** — premium horizontal metric strip with 6 items (Revenue, COGS, Gross Profit, OpEx, EBITDA, Net Income), each showing current value + YoY delta badge — use a subtle separator between items
+
+**Recent Journal Entries table** — show 8 entries, styled with:
+- Color-coded status badge (Posted=green, Draft=amber, Pending=blue)
+- Debit/Credit columns with monospace font
+- Row hover highlight
+- "View All" link button
+
+**Quick Stats Row** at the bottom — 3 glass cards:
+- Top Accounts by Balance (mini bar chart, horizontal, 5 accounts)
+- Cash Flow vs Prior Year (two KPI comparisons)
+- Outstanding Payments breakdown (donut chart, 3 aging buckets: Current, 30-60 days, 60+ days)
+
+---
+
+### 3. `@/client/src/pages/accounting/ChartOfAccounts.jsx`
+Complete premium rebuild:
+
+**Header section**: Account count summary bar showing totals by type (Assets, Liabilities, Equity, Revenue, Expenses) as clickable filter chips with counts
+
+**Filter bar**: 
+- Search input (filter by name or code)
+- Type filter dropdown (All / Asset / Liability / Equity / Revenue / Expense)
+- Balance filter (All / Positive / Negative / Zero)
+- "Add Account" button (UI only)
+
+**Grouped table display**: Accounts grouped by type with a collapsible section header per group showing the group total. Each group has a subtle background tint.
+
+Each row shows:
+- Account code (monospace, accent color)
+- Account name + subtype below it in smaller text
+- Type badge (color-coded: Asset=blue, Liability=red, Equity=purple, Revenue=green, Expense=amber)
+- Balance (formatted as currency, negative in red)
+- YTD Change % with arrow indicator
+- Last updated date
+- Action icons: Edit, View (icon buttons, no click needed)
+
+**Summary footer**: Total Assets vs Total Liabilities+Equity, showing balance check (Assets = Liab + Equity) with a green checkmark if balanced
+
+---
+
+### 4. `@/client/src/pages/accounting/JournalEntries.jsx`
+Complete premium rebuild:
+
+**Header**: Shows total entries, total debits, total credits as a summary strip
+
+**Filter/Action bar**:
+- Date range quick-select (Today / This Week / This Month / Custom)
+- Status filter chips (All / Posted / Draft / Pending Review)
+- Search by description, reference, or account
+- "New Entry" button (UI only, no modal needed — just a styled button)
+
+**Entries list**: NOT a flat table — use an **accordion/expandable row** design:
+- Each row shows: Entry ID, Date, Description, Total Amount, Status badge, and an expand chevron
+- Expanding a row reveals the debit/credit line items in a nested sub-table (Account | Debit | Credit | Notes)
+- Show 3 entries pre-expanded by default to demonstrate the pattern
+- Each expanded row has a subtle indent and a slightly different background
+
+**Pagination controls**: Previous/Next with page count display (even if static)
+
+**Summary strip at bottom**: Total Posted, Total Draft, Total Pending entries count
+
+---
+
+### 5. `@/client/src/pages/accounting/ProfitLoss.jsx`
+Complete premium rebuild:
+
+**Period selector**: Monthly / Quarterly / Annual toggle (already exists — keep and enhance)
+
+**Year selector**: 2024 / 2025 / 2026 dropdown alongside the period toggle
+
+**Export button**: Keep existing, make it more prominent
+
+**Statement table** — dramatically improve the visual hierarchy:
+- Section headers (Revenue, Cost of Goods Sold, Gross Profit, Operating Expenses, EBITDA, Net Income) with bold formatting and subtle background tint
+- Sub-items indented under each section
+- Current period column, Prior period column, $ Change column, % Change column (4 columns)
+- Positive changes in #00C896, negative in #FF4D6D
+- Net Income row highlighted with a full-row gradient background and larger text
+- Alternating row subtle backgrounds for readability
+
+**Waterfall visualization**: Below the table, add a horizontal waterfall/funnel chart showing the flow: Revenue → COGS → Gross Profit → OpEx → EBITDA → Net Income, with bars diminishing in size and labeled with values (use Recharts BarChart with custom shapes or a composed chart)
+
+**KPI summary row** at top of page (before table):
+- 4 mini cards: Revenue, Gross Margin %, EBITDA Margin %, Net Margin % — with period-over-period comparison
+
+---
+
+## DESIGN REQUIREMENTS (apply to ALL pages)
+
+- Dark theme: bg `#0D1121`, glass cards `rgba(255,255,255,0.04)` with `border rgba(255,255,255,0.08)`
+- Typography: Inter or system-ui, headings in `#F0F4FF`, body in `#CBD5E1`, muted in `#8892B0`
+- All chart tooltips: dark glass background `rgba(13,17,33,0.95)`, rounded-xl, border `rgba(255,255,255,0.1)`
+- Recharts colors palette: `#6C63FF`, `#00D9C0`, `#00C896`, `#FF4D6D`, `#F59E0B`, `#3B82F6`
+- All page transitions: `motion.div` with `initial={{ opacity:0, y:20 }} animate={{ opacity:1, y:0 }} transition={{ duration: 0.4 }}`
+- Staggered card animations: each KPI card delays by `index * 0.08`
+- Hover effects on rows: `hover:bg-white/[0.03]` transition
+- Responsive: all grids collapse to 1 column on mobile, tables scroll horizontally on small screens (overflow-x-auto wrapper)
+- Use GlassCard, KPICard, PageHeader, Badge, AnimatedNumber, SearchBar, DataTable from `@/client/src/components/ui/`
+- Check available packages at `@/client/package.json`
+
+All data must be realistic and internally consistent — dollar amounts, percentages, and trends should all tell a coherent financial story for a mid-sized SaaS company doing ~$2.8M annual revenue.
+
+========================================================================
+[2026-06-04 13:59:53 UTC]  CONTEXT ASSEMBLY OUTPUT | request_id=d4c9002798fe intent=edit
+========================================================================
+--- context_summary ---
+Queried vector DB for sidebar/navigation components and retrieved the full project structure. Found that DashboardLayout initializes collapsed=true, hiding all NavLinks, and section header buttons only toggle open/close without navigating — these are the root causes of unclickable navbar sections.
+
+--- enriched_prompt (2869 chars) ---
+Investigate and fix the navbar/sidebar navigation issue where clicking the section links doesn't work.
+
+The root cause is almost certainly in the `Sidebar` component at @/client/src/components/ui/Sidebar.jsx. Here's what to look for and fix:
+
+**Identified Issue:**
+In `DashboardLayout.jsx` (@/client/src/components/ui/DashboardLayout.jsx), the sidebar starts with `collapsed = true` by default:
+```js
+const [collapsed, setCollapsed] = useState(true);
+```
+
+When collapsed on desktop (`lg:w-[72px]`), the sidebar section header buttons (`<button onClick={() => toggleSection(section.label)}>`) only **toggle expand/collapse** of their sub-items — they do NOT navigate. The `NavLink` items (the actual clickable routes) are only rendered inside the `AnimatePresence` block when `isOpen && !collapsed`. So when collapsed, or when sections are closed, there are no clickable nav links at all.
+
+Additionally, on mobile the sidebar is hidden off-screen (`-translate-x-full`) when collapsed, so users can't click anything.
+
+**Fix required in @/client/src/components/ui/Sidebar.jsx and @/client/src/components/ui/DashboardLayout.jsx:**
+
+1. **Change the default `collapsed` state to `false`** in `DashboardLayout.jsx` so the sidebar starts expanded with all nav links visible:
+   ```js
+   const [collapsed, setCollapsed] = useState(false);
+   ```
+
+2. **In Sidebar.jsx**, ensure the section header buttons navigate to the section's base path in addition to toggling the section open. The section header button should use a `NavLink` (or `useNavigate`) to route to `section.base` when clicked, not just toggle the dropdown. Currently it only calls `toggleSection(section.label)` with no routing.
+
+3. **Ensure `openSections` defaults to all sections open** so sub-nav links are visible immediately when the sidebar is expanded:
+   ```js
+   const [openSections, setOpenSections] = useState({ Accounting: true, Inventory: true, Expenses: true });
+   ```
+   (This is already set correctly — keep it.)
+
+4. **On mobile**: The sidebar toggle button in `TopHeader` is only shown with `lg:hidden`, which means desktop users rely on the sidebar always being visible. Make sure the desktop layout always shows the expanded sidebar unless the user explicitly collapses it.
+
+5. **Verify the `navSections` array** (defined near the top of Sidebar.jsx) has correct `path` values that match the routes defined in @/client/src/App.jsx:
+   - `/accounting`, `/accounting/chart-of-accounts`, `/accounting/journal-entries`, `/accounting/profit-loss`
+   - `/inventory`, `/inventory/products`, `/inventory/stock-movements`, `/inventory/analytics`
+   - `/expenses`, `/expenses/records`, `/expenses/budgets`, `/expenses/reports`
+
+The primary fix is: default the sidebar to expanded (`collapsed = false`) and ensure section header clicks both navigate AND toggle, so all NavLink items are always reachable.
+
+
+========================================================================
+[2026-06-04 13:59:53 UTC]  PASSING TO EXECUTION ORCHESTRATOR | request_id=d4c9002798fe intent=edit
+========================================================================
+Investigate and fix the navbar/sidebar navigation issue where clicking the section links doesn't work.
+
+The root cause is almost certainly in the `Sidebar` component at @/client/src/components/ui/Sidebar.jsx. Here's what to look for and fix:
+
+**Identified Issue:**
+In `DashboardLayout.jsx` (@/client/src/components/ui/DashboardLayout.jsx), the sidebar starts with `collapsed = true` by default:
+```js
+const [collapsed, setCollapsed] = useState(true);
+```
+
+When collapsed on desktop (`lg:w-[72px]`), the sidebar section header buttons (`<button onClick={() => toggleSection(section.label)}>`) only **toggle expand/collapse** of their sub-items — they do NOT navigate. The `NavLink` items (the actual clickable routes) are only rendered inside the `AnimatePresence` block when `isOpen && !collapsed`. So when collapsed, or when sections are closed, there are no clickable nav links at all.
+
+Additionally, on mobile the sidebar is hidden off-screen (`-translate-x-full`) when collapsed, so users can't click anything.
+
+**Fix required in @/client/src/components/ui/Sidebar.jsx and @/client/src/components/ui/DashboardLayout.jsx:**
+
+1. **Change the default `collapsed` state to `false`** in `DashboardLayout.jsx` so the sidebar starts expanded with all nav links visible:
+   ```js
+   const [collapsed, setCollapsed] = useState(false);
+   ```
+
+2. **In Sidebar.jsx**, ensure the section header buttons navigate to the section's base path in addition to toggling the section open. The section header button should use a `NavLink` (or `useNavigate`) to route to `section.base` when clicked, not just toggle the dropdown. Currently it only calls `toggleSection(section.label)` with no routing.
+
+3. **Ensure `openSections` defaults to all sections open** so sub-nav links are visible immediately when the sidebar is expanded:
+   ```js
+   const [openSections, setOpenSections] = useState({ Accounting: true, Inventory: true, Expenses: true });
+   ```
+   (This is already set correctly — keep it.)
+
+4. **On mobile**: The sidebar toggle button in `TopHeader` is only shown with `lg:hidden`, which means desktop users rely on the sidebar always being visible. Make sure the desktop layout always shows the expanded sidebar unless the user explicitly collapses it.
+
+5. **Verify the `navSections` array** (defined near the top of Sidebar.jsx) has correct `path` values that match the routes defined in @/client/src/App.jsx:
+   - `/accounting`, `/accounting/chart-of-accounts`, `/accounting/journal-entries`, `/accounting/profit-loss`
+   - `/inventory`, `/inventory/products`, `/inventory/stock-movements`, `/inventory/analytics`
+   - `/expenses`, `/expenses/records`, `/expenses/budgets`, `/expenses/reports`
+
+The primary fix is: default the sidebar to expanded (`collapsed = false`) and ensure section header clicks both navigate AND toggle, so all NavLink items are always reachable.
+
+
+========================================================================
+[2026-06-04 14:04:36 UTC]  CONTEXT ASSEMBLY OUTPUT | request_id=526725a0ce29 intent=edit
+========================================================================
+--- context_summary ---
+Queried vector DB and explored project structure to identify all four existing inventory pages (InventoryDashboard, Products, StockMovements, Analytics), the central inventoryData.js data file, the reusable UI component library, App.jsx routing, and the design system conventions already in use.
+
+--- enriched_prompt (8143 chars) ---
+Completely rebuild all four Inventory Management pages with a premium, data-rich, enterprise-grade design. The goal is to match the quality level of the rebuilt Accounting pages. Every page must have rich realistic data, working interactions (search, filter, sort, pagination), beautiful charts, and polished glassmorphism UI. Reference the existing design system at @/client/src/components/ui/ and the current inventory data at @/client/src/data/inventoryData.js.
+
+---
+
+## 1. inventoryData.js — Expand the data layer
+
+Enrich @/client/src/data/inventoryData.js with:
+
+- `inventoryKpis`: 4 KPIs — Total SKUs (1,284, +23 this month), Inventory Value ($4,127,800, +5.8%), Low Stock Items (47, -12, isWarning), Out of Stock (12, -3, isDanger). Each KPI must have an `icon` field referencing a lucide-react icon, a `color` hex, and a `description` string (e.g. "Across all warehouses").
+- `categoryDistribution`: Electronics 35%, Apparel 20%, Furniture 15%, Food & Bev 18%, Other 12% — with `color`, `value` (dollar amount, not %), `count` (number of SKUs), and `percentage`.
+- `stockMovementMonthly`: 12 months of inbound/outbound data (Jan–Dec) with realistic variance.
+- `lowStockAlerts`: at least 8 items with sku, name, category, stock, reorder, status, and a `daysUntilStockout` number.
+- `products`: at least 25 products spanning all 5 categories. Each product must have: sku, name, category, price, cost, stock, reorder, status ('In Stock' | 'Low Stock' | 'Out of Stock'), supplier, lastRestocked (date string), and inventoryValue (price × stock).
+- `stockMovements`: at least 30 entries with date, sku, name, type ('Inbound' | 'Outbound' | 'Adjustment' | 'Return'), qty, ref, warehouse, and notes.
+- `turnoverRate`: 12 months of monthly turnover rate data (Jan–Dec).
+- `topProductsByValue`: top 10 products by inventoryValue derived from the products list.
+- `categoryStockSummary`: per-category aggregated data — totalSKUs, totalValue, avgTurnover, lowStockCount — for use in Analytics.
+- `warehouseData`: 3 warehouses (Main Warehouse, East Coast Hub, West Coast DC) each with capacity, used, utilizationPct, and location.
+
+---
+
+## 2. InventoryDashboard.jsx — Full rebuild
+
+Rebuild @/client/src/pages/inventory/InventoryDashboard.jsx with:
+
+**KPI Row**: 4 animated KPI cards using the expanded `inventoryKpis`. Each card must show icon in a colored circle, label, animated value, change badge (green up / red down), and description line. Use `KPICard` from @/client/src/components/ui/KPICard.jsx or build inline if needed.
+
+**Charts Row (2 columns)**:
+- Left: Donut chart — "Inventory Value by Category" using `categoryDistribution`. Show center label with total value. Include a rich legend below with category name, SKU count, dollar value, and color dot.
+- Right: Grouped bar chart — "Monthly Stock Movement" (12 months, inbound vs outbound). Include a legend, styled tooltips, and axis labels.
+
+**Warehouse Utilization Row**: 3 horizontal `GlassCard` tiles for each warehouse — show name, location, capacity used/total, and a styled progress bar with utilization %.
+
+**Low Stock Alerts Table**: Full-width glass card with header showing alert count badge. Table columns: SKU, Product, Category, Current Stock, Reorder Point, Days Until Stockout, Status badge. Rows for low stock items should have a subtle amber left-border highlight; out-of-stock rows should have a red left-border. Include a "View All Alerts" button in the header.
+
+**Recent Stock Movements**: Last 6 stock movement entries in a compact table with type badge (color-coded: green=Inbound, red=Outbound, blue=Adjustment, purple=Return), quantity, reference, and warehouse columns.
+
+---
+
+## 3. Products.jsx — Full rebuild
+
+Rebuild @/client/src/pages/inventory/Products.jsx with:
+
+**Header**: "Product Catalog" title with subtitle "1,284 SKUs across 5 categories". Add Product button (gradient style). Export button (outlined style).
+
+**Stats Strip**: 4 small inline stat chips showing: Total Products, In Stock, Low Stock (amber), Out of Stock (red).
+
+**Filter Bar**: Search (by name or SKU), Category dropdown, Status dropdown, Supplier dropdown. All filters must be live and reset pagination on change.
+
+**Products Table**: Columns — SKU (monospace, muted), Product (avatar initial circle + name), Category (colored badge), Supplier, Unit Price, Cost, Stock Qty (color-coded: green ≥ reorder+10, amber = low, red = 0), Reorder Point, Inventory Value ($), Last Restocked, Status badge, Actions (edit + eye icons). Sort by clicking column headers (at minimum: Name, Price, Stock, Inventory Value).
+
+**Inventory Value Progress**: Below the main table, add a card showing "Inventory Value by Category" as horizontal stacked bar chart using category colors.
+
+**Pagination**: Show `X–Y of Z products` with Previous / Next buttons and page indicator.
+
+---
+
+## 4. StockMovements.jsx — Full rebuild
+
+Rebuild @/client/src/pages/inventory/StockMovements.jsx with:
+
+**Header**: "Stock Movements" with subtitle and a "Record Movement" button.
+
+**Summary Strip**: 4 KPI chips — Total Movements (this month), Total Inbound Units, Total Outbound Units, Net Change (±).
+
+**Filter Bar**: Search (by SKU, product name, or reference), Type filter (All / Inbound / Outbound / Adjustment / Return), Date range (Month selector — last 3 / 6 / 12 months), Warehouse filter. All live.
+
+**Movements Table**: Columns — Date (formatted as "Jun 4, 2026"), SKU (monospace), Product Name, Type (colored badge: Inbound=green, Outbound=red/rose, Adjustment=blue, Return=purple), Qty (prefix + for inbound, − for outbound), Reference (monospace), Warehouse, Notes. Alternate row shading. No actions column needed.
+
+**Movement Trend Chart**: At the bottom, a line chart showing daily or weekly movement volume over the last 30 days. Two lines: inbound and outbound. Smooth curves, filled area under each line.
+
+---
+
+## 5. Analytics.jsx — Full rebuild
+
+Rebuild @/client/src/pages/inventory/Analytics.jsx with:
+
+**Header**: "Inventory Analytics" with subtitle "Performance insights & trend analysis". Date range selector button (Last 30 / 90 / 180 days).
+
+**Summary Metric Cards (4-col grid)**: Avg Turnover Rate, Inventory Accuracy %, Dead Stock Value, Carrying Cost Ratio. Each has icon, label, value, and a trend sparkline or change badge.
+
+**Top 10 Products by Inventory Value** (horizontal bar chart): Product name on Y-axis, value on X-axis. Bars colored with gradient from indigo to teal. Tooltip shows name, SKU, stock qty, value.
+
+**Monthly Stock Turnover Rate** (bar chart): 12 months. Bars colored #00D9C0. A red dashed reference line at the industry average (4.0x). Tooltip shows month + rate.
+
+**Category Performance Table**: Full-width glass card with a table: Category | Total SKUs | Total Value | Avg Turnover | Low Stock Count | Status. Status = a badge: Healthy (all good), Monitor (some low stock), Critical (out of stock items present).
+
+**Warehouse Utilization Chart**: Horizontal bar chart — one bar per warehouse showing % utilized (out of 100). Color the bar amber if >80%, green otherwise.
+
+---
+
+## Design & Implementation Rules
+
+- All pages use `motion.div` with `initial={{ opacity: 0, y: 20 }}` and `animate={{ opacity: 1, y: 0 }}` entry animations.
+- Use GlassCard (`@/client/src/components/ui/GlassCard.jsx`), Badge (`@/client/src/components/ui/Badge.jsx`), DataTable (`@/client/src/components/ui/DataTable.jsx`), SearchBar (`@/client/src/components/ui/SearchBar.jsx`), PageHeader (`@/client/src/components/ui/PageHeader.jsx`) wherever possible.
+- Add any missing Badge `status` variants (e.g. 'Inbound', 'Outbound', 'Adjustment', 'Return', 'Healthy', 'Monitor', 'Critical') to @/client/src/components/ui/Badge.jsx.
+- All charts use `recharts` with dark-themed tooltips (background `rgba(13,17,33,0.95)`, border `1px solid rgba(255,255,255,0.1)`, borderRadius 12).
+- Color palette: primary indigo `#6C63FF`, teal accent `#00D9C0`, danger `#FF4D6D`, warning `#FFB347`, muted text `#8892B0`, surface text `#F0F4FF`.
+- Routing is already correct in @/client/src/App.jsx — do not change it.
+- Check @/client/package.json for available dependencies before importing anything new.
+
+========================================================================
+[2026-06-04 14:04:36 UTC]  PASSING TO EXECUTION ORCHESTRATOR | request_id=526725a0ce29 intent=edit
+========================================================================
+Completely rebuild all four Inventory Management pages with a premium, data-rich, enterprise-grade design. The goal is to match the quality level of the rebuilt Accounting pages. Every page must have rich realistic data, working interactions (search, filter, sort, pagination), beautiful charts, and polished glassmorphism UI. Reference the existing design system at @/client/src/components/ui/ and the current inventory data at @/client/src/data/inventoryData.js.
+
+---
+
+## 1. inventoryData.js — Expand the data layer
+
+Enrich @/client/src/data/inventoryData.js with:
+
+- `inventoryKpis`: 4 KPIs — Total SKUs (1,284, +23 this month), Inventory Value ($4,127,800, +5.8%), Low Stock Items (47, -12, isWarning), Out of Stock (12, -3, isDanger). Each KPI must have an `icon` field referencing a lucide-react icon, a `color` hex, and a `description` string (e.g. "Across all warehouses").
+- `categoryDistribution`: Electronics 35%, Apparel 20%, Furniture 15%, Food & Bev 18%, Other 12% — with `color`, `value` (dollar amount, not %), `count` (number of SKUs), and `percentage`.
+- `stockMovementMonthly`: 12 months of inbound/outbound data (Jan–Dec) with realistic variance.
+- `lowStockAlerts`: at least 8 items with sku, name, category, stock, reorder, status, and a `daysUntilStockout` number.
+- `products`: at least 25 products spanning all 5 categories. Each product must have: sku, name, category, price, cost, stock, reorder, status ('In Stock' | 'Low Stock' | 'Out of Stock'), supplier, lastRestocked (date string), and inventoryValue (price × stock).
+- `stockMovements`: at least 30 entries with date, sku, name, type ('Inbound' | 'Outbound' | 'Adjustment' | 'Return'), qty, ref, warehouse, and notes.
+- `turnoverRate`: 12 months of monthly turnover rate data (Jan–Dec).
+- `topProductsByValue`: top 10 products by inventoryValue derived from the products list.
+- `categoryStockSummary`: per-category aggregated data — totalSKUs, totalValue, avgTurnover, lowStockCount — for use in Analytics.
+- `warehouseData`: 3 warehouses (Main Warehouse, East Coast Hub, West Coast DC) each with capacity, used, utilizationPct, and location.
+
+---
+
+## 2. InventoryDashboard.jsx — Full rebuild
+
+Rebuild @/client/src/pages/inventory/InventoryDashboard.jsx with:
+
+**KPI Row**: 4 animated KPI cards using the expanded `inventoryKpis`. Each card must show icon in a colored circle, label, animated value, change badge (green up / red down), and description line. Use `KPICard` from @/client/src/components/ui/KPICard.jsx or build inline if needed.
+
+**Charts Row (2 columns)**:
+- Left: Donut chart — "Inventory Value by Category" using `categoryDistribution`. Show center label with total value. Include a rich legend below with category name, SKU count, dollar value, and color dot.
+- Right: Grouped bar chart — "Monthly Stock Movement" (12 months, inbound vs outbound). Include a legend, styled tooltips, and axis labels.
+
+**Warehouse Utilization Row**: 3 horizontal `GlassCard` tiles for each warehouse — show name, location, capacity used/total, and a styled progress bar with utilization %.
+
+**Low Stock Alerts Table**: Full-width glass card with header showing alert count badge. Table columns: SKU, Product, Category, Current Stock, Reorder Point, Days Until Stockout, Status badge. Rows for low stock items should have a subtle amber left-border highlight; out-of-stock rows should have a red left-border. Include a "View All Alerts" button in the header.
+
+**Recent Stock Movements**: Last 6 stock movement entries in a compact table with type badge (color-coded: green=Inbound, red=Outbound, blue=Adjustment, purple=Return), quantity, reference, and warehouse columns.
+
+---
+
+## 3. Products.jsx — Full rebuild
+
+Rebuild @/client/src/pages/inventory/Products.jsx with:
+
+**Header**: "Product Catalog" title with subtitle "1,284 SKUs across 5 categories". Add Product button (gradient style). Export button (outlined style).
+
+**Stats Strip**: 4 small inline stat chips showing: Total Products, In Stock, Low Stock (amber), Out of Stock (red).
+
+**Filter Bar**: Search (by name or SKU), Category dropdown, Status dropdown, Supplier dropdown. All filters must be live and reset pagination on change.
+
+**Products Table**: Columns — SKU (monospace, muted), Product (avatar initial circle + name), Category (colored badge), Supplier, Unit Price, Cost, Stock Qty (color-coded: green ≥ reorder+10, amber = low, red = 0), Reorder Point, Inventory Value ($), Last Restocked, Status badge, Actions (edit + eye icons). Sort by clicking column headers (at minimum: Name, Price, Stock, Inventory Value).
+
+**Inventory Value Progress**: Below the main table, add a card showing "Inventory Value by Category" as horizontal stacked bar chart using category colors.
+
+**Pagination**: Show `X–Y of Z products` with Previous / Next buttons and page indicator.
+
+---
+
+## 4. StockMovements.jsx — Full rebuild
+
+Rebuild @/client/src/pages/inventory/StockMovements.jsx with:
+
+**Header**: "Stock Movements" with subtitle and a "Record Movement" button.
+
+**Summary Strip**: 4 KPI chips — Total Movements (this month), Total Inbound Units, Total Outbound Units, Net Change (±).
+
+**Filter Bar**: Search (by SKU, product name, or reference), Type filter (All / Inbound / Outbound / Adjustment / Return), Date range (Month selector — last 3 / 6 / 12 months), Warehouse filter. All live.
+
+**Movements Table**: Columns — Date (formatted as "Jun 4, 2026"), SKU (monospace), Product Name, Type (colored badge: Inbound=green, Outbound=red/rose, Adjustment=blue, Return=purple), Qty (prefix + for inbound, − for outbound), Reference (monospace), Warehouse, Notes. Alternate row shading. No actions column needed.
+
+**Movement Trend Chart**: At the bottom, a line chart showing daily or weekly movement volume over the last 30 days. Two lines: inbound and outbound. Smooth curves, filled area under each line.
+
+---
+
+## 5. Analytics.jsx — Full rebuild
+
+Rebuild @/client/src/pages/inventory/Analytics.jsx with:
+
+**Header**: "Inventory Analytics" with subtitle "Performance insights & trend analysis". Date range selector button (Last 30 / 90 / 180 days).
+
+**Summary Metric Cards (4-col grid)**: Avg Turnover Rate, Inventory Accuracy %, Dead Stock Value, Carrying Cost Ratio. Each has icon, label, value, and a trend sparkline or change badge.
+
+**Top 10 Products by Inventory Value** (horizontal bar chart): Product name on Y-axis, value on X-axis. Bars colored with gradient from indigo to teal. Tooltip shows name, SKU, stock qty, value.
+
+**Monthly Stock Turnover Rate** (bar chart): 12 months. Bars colored #00D9C0. A red dashed reference line at the industry average (4.0x). Tooltip shows month + rate.
+
+**Category Performance Table**: Full-width glass card with a table: Category | Total SKUs | Total Value | Avg Turnover | Low Stock Count | Status. Status = a badge: Healthy (all good), Monitor (some low stock), Critical (out of stock items present).
+
+**Warehouse Utilization Chart**: Horizontal bar chart — one bar per warehouse showing % utilized (out of 100). Color the bar amber if >80%, green otherwise.
+
+---
+
+## Design & Implementation Rules
+
+- All pages use `motion.div` with `initial={{ opacity: 0, y: 20 }}` and `animate={{ opacity: 1, y: 0 }}` entry animations.
+- Use GlassCard (`@/client/src/components/ui/GlassCard.jsx`), Badge (`@/client/src/components/ui/Badge.jsx`), DataTable (`@/client/src/components/ui/DataTable.jsx`), SearchBar (`@/client/src/components/ui/SearchBar.jsx`), PageHeader (`@/client/src/components/ui/PageHeader.jsx`) wherever possible.
+- Add any missing Badge `status` variants (e.g. 'Inbound', 'Outbound', 'Adjustment', 'Return', 'Healthy', 'Monitor', 'Critical') to @/client/src/components/ui/Badge.jsx.
+- All charts use `recharts` with dark-themed tooltips (background `rgba(13,17,33,0.95)`, border `1px solid rgba(255,255,255,0.1)`, borderRadius 12).
+- Color palette: primary indigo `#6C63FF`, teal accent `#00D9C0`, danger `#FF4D6D`, warning `#FFB347`, muted text `#8892B0`, surface text `#F0F4FF`.
+- Routing is already correct in @/client/src/App.jsx — do not change it.
+- Check @/client/package.json for available dependencies before importing anything new.
+
+========================================================================
+[2026-06-05 13:41:35 UTC]  CONTEXT ASSEMBLY OUTPUT | request_id=d3ecf8d24769 intent=edit
+========================================================================
+--- context_summary ---
+Queried vector DB for header components and retrieved the full TopHeader component (lines 1–72) and project structure. The TopHeader lives at client/src/components/ui/TopHeader.jsx and includes a Breadcrumb sub-component, search bar, notification bell, and avatar.
+
+--- enriched_prompt (3116 chars) ---
+Redesign the top header bar in @/client/src/components/ui/TopHeader.jsx to be more modern, premium, and visually elevated while keeping it fully functional. Here is what to change:
+
+**Visual Design Upgrades:**
+- Increase header height from `h-16` to `h-[68px]` for a more spacious feel
+- Replace the plain `bg-[#0A0E1A]/80` background with a richer glassmorphism effect: `bg-gradient-to-r from-[#0D1121]/90 via-[#0A0E1A]/85 to-[#0D1121]/90 backdrop-blur-2xl`
+- Strengthen the bottom border: change `border-b border-white/[0.06]` to `border-b border-white/[0.10]` and add a subtle glow line below it using a `box-shadow: 0 1px 0 rgba(108,99,255,0.15)`
+- Add a very subtle gradient overlay at the top (a 1–2px inset highlight): `before:absolute before:inset-x-0 before:top-0 before:h-[1px] before:bg-gradient-to-r before:from-transparent before:via-indigo-500/40 before:to-transparent`
+
+**Breadcrumb Upgrades:**
+- Add a small glowing app icon or monogram badge to the left of the breadcrumb (a small `w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center` with a `Sparkles` icon `w-3.5 h-3.5 text-white`) — only show on `lg:` screens
+- Style the Home breadcrumb text as `text-[#8892B0] hover:text-[#F0F4FF] transition-colors cursor-default`
+- Make the active (last) breadcrumb segment text use `text-[#F0F4FF] font-semibold` and wrap it in a subtle pill badge: `bg-white/[0.05] border border-white/[0.08] px-2 py-0.5 rounded-md text-xs`
+
+**Search Bar Upgrades:**
+- Expand search to `w-72`
+- Change background to `bg-white/[0.05]` and border to `border-white/[0.10]`
+- Add a soft focus ring: `focus:ring-1 focus:ring-indigo-500/30 focus:border-indigo-500/50`
+- Add a subtle `transition-all duration-200` so the field smoothly widens on focus to `focus:w-80` using a group/peer approach or inline style
+
+**Right-Side Actions Upgrades:**
+- Wrap the right-side items in a container: `flex items-center gap-2 bg-white/[0.03] border border-white/[0.06] rounded-2xl px-3 py-1.5`
+- Add a vertical divider (`w-px h-5 bg-white/[0.08]`) between the bell and the avatar
+- Bell button: keep existing behavior, but style as `p-2 rounded-xl hover:bg-indigo-500/10 hover:text-indigo-400 transition-all duration-200`
+- Notification dot: change to a pulsing animation using `animate-pulse bg-[#FF4D6D]`
+- Avatar: increase to `w-8 h-8`, add a `ring-2 ring-indigo-500/40 ring-offset-1 ring-offset-transparent` glow ring, and add a small online indicator dot (`absolute bottom-0 right-0 w-2 h-2 rounded-full bg-emerald-400 border border-[#0A0E1A]`) by making the avatar container `relative`
+
+**User Info (optional right of avatar):**
+- On `lg:` screens, show a small text block to the right of the avatar:
+  - Name: `text-xs font-semibold text-[#F0F4FF]` — "Jane Doe"
+  - Role: `text-[10px] text-[#8892B0]` — "Administrator"
+
+Keep the `onMenuClick` prop, `useLocation` hook, and `Breadcrumb` sub-component working as-is. Preserve all existing imports and just add `Sparkles` to the lucide-react import list. Use `relative` on the `<header>` element to support the pseudo-element top highlight.
+
+========================================================================
+[2026-06-05 13:41:35 UTC]  PASSING TO EXECUTION ORCHESTRATOR | request_id=d3ecf8d24769 intent=edit
+========================================================================
+Redesign the top header bar in @/client/src/components/ui/TopHeader.jsx to be more modern, premium, and visually elevated while keeping it fully functional. Here is what to change:
+
+**Visual Design Upgrades:**
+- Increase header height from `h-16` to `h-[68px]` for a more spacious feel
+- Replace the plain `bg-[#0A0E1A]/80` background with a richer glassmorphism effect: `bg-gradient-to-r from-[#0D1121]/90 via-[#0A0E1A]/85 to-[#0D1121]/90 backdrop-blur-2xl`
+- Strengthen the bottom border: change `border-b border-white/[0.06]` to `border-b border-white/[0.10]` and add a subtle glow line below it using a `box-shadow: 0 1px 0 rgba(108,99,255,0.15)`
+- Add a very subtle gradient overlay at the top (a 1–2px inset highlight): `before:absolute before:inset-x-0 before:top-0 before:h-[1px] before:bg-gradient-to-r before:from-transparent before:via-indigo-500/40 before:to-transparent`
+
+**Breadcrumb Upgrades:**
+- Add a small glowing app icon or monogram badge to the left of the breadcrumb (a small `w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center` with a `Sparkles` icon `w-3.5 h-3.5 text-white`) — only show on `lg:` screens
+- Style the Home breadcrumb text as `text-[#8892B0] hover:text-[#F0F4FF] transition-colors cursor-default`
+- Make the active (last) breadcrumb segment text use `text-[#F0F4FF] font-semibold` and wrap it in a subtle pill badge: `bg-white/[0.05] border border-white/[0.08] px-2 py-0.5 rounded-md text-xs`
+
+**Search Bar Upgrades:**
+- Expand search to `w-72`
+- Change background to `bg-white/[0.05]` and border to `border-white/[0.10]`
+- Add a soft focus ring: `focus:ring-1 focus:ring-indigo-500/30 focus:border-indigo-500/50`
+- Add a subtle `transition-all duration-200` so the field smoothly widens on focus to `focus:w-80` using a group/peer approach or inline style
+
+**Right-Side Actions Upgrades:**
+- Wrap the right-side items in a container: `flex items-center gap-2 bg-white/[0.03] border border-white/[0.06] rounded-2xl px-3 py-1.5`
+- Add a vertical divider (`w-px h-5 bg-white/[0.08]`) between the bell and the avatar
+- Bell button: keep existing behavior, but style as `p-2 rounded-xl hover:bg-indigo-500/10 hover:text-indigo-400 transition-all duration-200`
+- Notification dot: change to a pulsing animation using `animate-pulse bg-[#FF4D6D]`
+- Avatar: increase to `w-8 h-8`, add a `ring-2 ring-indigo-500/40 ring-offset-1 ring-offset-transparent` glow ring, and add a small online indicator dot (`absolute bottom-0 right-0 w-2 h-2 rounded-full bg-emerald-400 border border-[#0A0E1A]`) by making the avatar container `relative`
+
+**User Info (optional right of avatar):**
+- On `lg:` screens, show a small text block to the right of the avatar:
+  - Name: `text-xs font-semibold text-[#F0F4FF]` — "Jane Doe"
+  - Role: `text-[10px] text-[#8892B0]` — "Administrator"
+
+Keep the `onMenuClick` prop, `useLocation` hook, and `Breadcrumb` sub-component working as-is. Preserve all existing imports and just add `Sparkles` to the lucide-react import list. Use `relative` on the `<header>` element to support the pseudo-element top highlight.
